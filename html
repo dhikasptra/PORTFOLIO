@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhika Saputra — Data Analyst Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #080c14;
+    --bg2:      #0d1420;
+    --bg3:      #111926;
+    --accent:   #00d4aa;
+    --accent2:  #0099ff;
+    --gold:     #f5c842;
+    --text:     #e8edf5;
+    --muted:    #6b7a94;
+    --border:   rgba(255,255,255,0.07);
+    --card:     rgba(255,255,255,0.04);
+    --glow:     0 0 40px rgba(0,212,170,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: .5;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 5vw;
+    background: rgba(8,12,20,0.8);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ── SECTION WRAPPER ── */
+  section { position: relative; z-index: 1; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 5vw; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 5vw 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-orb {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,170,0.12) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+    animation: float 8s ease-in-out infinite;
+  }
+  .hero-orb2 {
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,153,255,0.08) 0%, transparent 70%);
+    bottom: 50px; left: -150px;
+    pointer-events: none;
+    animation: float 10s ease-in-out infinite reverse;
+  }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.03); }
+  }
+
+  .hero-inner { max-width: 800px; }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    background: rgba(0,212,170,0.1);
+    border: 1px solid rgba(0,212,170,0.25);
+    border-radius: 100px;
+    padding: .35rem 1rem;
+    font-size: .78rem;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: fadeUp .6s ease both;
+  }
+
+  .hero-tag::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--accent); animation: pulse 2s infinite; }
+
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.4)} }
+
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: .5rem;
+    animation: fadeUp .6s .1s ease both;
+  }
+
+  .hero-name span { color: var(--accent); }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    animation: fadeUp .6s .2s ease both;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 560px;
+    margin-bottom: 2.5rem;
+    line-height: 1.75;
+    animation: fadeUp .6s .3s ease both;
+  }
+
+  .hero-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-bottom: 2.5rem;
+    animation: fadeUp .6s .4s ease both;
+  }
+
+  .contact-chip {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .5rem 1rem;
+    font-size: .85rem;
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color .2s, background .2s;
+  }
+  .contact-chip:hover { border-color: rgba(0,212,170,0.4); background: rgba(0,212,170,0.06); }
+  .contact-chip .icon { font-size: 1rem; }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    animation: fadeUp .6s .5s ease both;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #080c14;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    padding: .85rem 2rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: .9rem;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 20px rgba(0,212,170,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,212,170,0.4); }
+
+  .btn-ghost {
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    padding: .85rem 2rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: .9rem;
+    transition: border-color .2s, background .2s;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.04); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── STATS STRIP ── */
+  #stats {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 3rem 5vw;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+
+  .stat-card {
+    text-align: center;
+    padding: 1.5rem;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    transition: border-color .3s;
+  }
+  .stat-card:hover { border-color: rgba(0,212,170,0.3); }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: .25rem;
+  }
+  .stat-label { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .stat-sub { font-size: .75rem; color: var(--muted); margin-top: .25rem; opacity: .7; }
+
+  /* ── SECTION HEADER ── */
+  .sec-tag {
+    font-size: .72rem;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: .75rem;
+  }
+  .sec-tag::before { content: '// '; opacity: .5; }
+
+  .sec-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+  }
+
+  .sec-desc { color: var(--muted); max-width: 560px; font-size: 1rem; line-height: 1.75; }
+
+  /* ── ABOUT ── */
+  #about { padding: 7rem 5vw; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+
+  .about-visual {
+    position: relative;
+    aspect-ratio: 1;
+    max-width: 380px;
+  }
+
+  .about-card-main {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 2.5rem;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .avatar-circle {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #080c14;
+    margin: 0 auto 1.25rem;
+    box-shadow: 0 0 40px rgba(0,212,170,0.25);
+  }
+
+  .about-card-main h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: .25rem;
+  }
+
+  .about-card-main p { font-size: .85rem; color: var(--muted); }
+
+  .floating-badge {
+    position: absolute;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: .75rem 1rem;
+    font-size: .78rem;
+    white-space: nowrap;
+    z-index: 2;
+  }
+  .fb1 { top: -20px; right: -30px; color: var(--accent); border-color: rgba(0,212,170,0.25); }
+  .fb2 { bottom: 30px; left: -30px; color: var(--gold); border-color: rgba(245,200,66,0.25); }
+  .fb3 { top: 50%; right: -50px; transform: translateY(-50%); color: var(--accent2); border-color: rgba(0,153,255,0.25); }
+
+  .about-text .sec-desc { margin-bottom: 1.75rem; }
+
+  /* ── SKILLS ── */
+  #skills { padding: 7rem 5vw; background: var(--bg2); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+
+  .skill-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+    transition: transform .3s, border-color .3s, box-shadow .3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .skill-card:hover { transform: translateY(-4px); border-color: rgba(0,212,170,0.2); box-shadow: var(--glow); }
+  .skill-card:hover::before { opacity: 1; }
+
+  .skill-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .skill-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: .75rem;
+    color: var(--text);
+  }
+
+  .skill-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .tag {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: .25rem .6rem;
+    font-size: .72rem;
+    color: var(--muted);
+  }
+
+  /* ── PROJECT ── */
+  #project { padding: 7rem 5vw; }
+
+  .project-header { margin-bottom: 3rem; }
+  .project-note {
+    display: flex;
+    gap: .75rem;
+    background: rgba(245,200,66,0.06);
+    border: 1px solid rgba(245,200,66,0.2);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-top: 1.5rem;
+    font-size: .85rem;
+    color: rgba(245,200,66,0.85);
+    line-height: 1.6;
+    max-width: 700px;
+  }
+  .project-note strong { color: var(--gold); }
+
+  /* metrics */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .metric-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: border-color .3s;
+  }
+  .metric-card:hover { border-color: rgba(0,212,170,0.3); }
+  .metric-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: .3rem;
+  }
+  .metric-label { font-size: .8rem; font-weight: 500; margin-bottom: .15rem; }
+  .metric-sub { font-size: .72rem; color: var(--muted); }
+
+  /* findings */
+  .findings-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+  }
+
+  .findings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 3rem; }
+
+  .finding-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    transition: border-color .3s, transform .3s;
+  }
+  .finding-card:hover { border-color: rgba(0,212,170,0.25); transform: translateY(-2px); }
+
+  .finding-letter {
+    width: 36px; height: 36px;
+    min-width: 36px;
+    border-radius: 8px;
+    background: rgba(0,212,170,0.12);
+    border: 1px solid rgba(0,212,170,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    color: var(--accent);
+    font-size: .9rem;
+  }
+
+  .finding-body h5 {
+    font-family: 'Syne', sans-serif;
+    font-size: .92rem;
+    font-weight: 700;
+    margin-bottom: .4rem;
+    line-height: 1.3;
+  }
+
+  .finding-body p { font-size: .82rem; color: var(--muted); line-height: 1.65; margin-bottom: .5rem; }
+  .finding-reco { font-size: .78rem; color: var(--accent); font-style: italic; }
+
+  /* charts */
+  .charts-area {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .chart-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+  }
+
+  .chart-title {
+    font-family: 'Syne', sans-serif;
+    font-size: .95rem;
+    font-weight: 700;
+    margin-bottom: .25rem;
+  }
+  .chart-sub { font-size: .75rem; color: var(--muted); margin-bottom: 1.5rem; }
+
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: .75rem;
+  }
+  .bar-label { font-size: .78rem; color: var(--muted); width: 90px; text-align: right; flex-shrink: 0; }
+  .bar-track { flex: 1; background: rgba(255,255,255,0.05); border-radius: 4px; height: 28px; overflow: hidden; position: relative; }
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding-left: .6rem;
+    font-size: .75rem;
+    font-weight: 600;
+    color: #080c14;
+    font-family: 'Syne', sans-serif;
+    width: 0;
+    transition: width 1.2s cubic-bezier(.16,1,.3,1);
+  }
+
+  .bar-fill.city { background: linear-gradient(90deg, var(--accent), #00b894); }
+  .bar-fill.age  { background: linear-gradient(90deg, var(--accent2), #7c5cf4); }
+
+  .bar-rank {
+    font-size: .7rem;
+    color: var(--muted);
+    width: 24px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .donut-wrapper { display: flex; align-items: center; gap: 1.5rem; margin-top: 1rem; }
+  .donut-canvas { flex-shrink: 0; }
+  .donut-legend { flex: 1; }
+  .legend-row { display: flex; align-items: center; gap: .5rem; margin-bottom: .6rem; font-size: .78rem; color: var(--muted); }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  .loyalty-compare {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    margin-top: 1rem;
+  }
+  .lc-row { display: flex; align-items: center; gap: .75rem; }
+  .lc-label { font-size: .8rem; width: 100px; flex-shrink: 0; color: var(--muted); }
+  .lc-track { flex: 1; background: rgba(255,255,255,0.05); border-radius: 4px; height: 36px; overflow: hidden; }
+  .lc-fill {
+    height: 100%;
+    border-radius: 4px;
+    display: flex; align-items: center; padding-left: .75rem;
+    font-size: .8rem; font-weight: 700; color: #080c14;
+    font-family: 'Syne', sans-serif;
+    width: 0;
+    transition: width 1.2s cubic-bezier(.16,1,.3,1);
+  }
+  .lc-fill.nm { background: linear-gradient(90deg, var(--accent), #00b894); }
+  .lc-fill.m  { background: linear-gradient(90deg, var(--accent2), #5c8fff); }
+  .lc-gap-note {
+    font-size: .75rem;
+    color: rgba(245,200,66,0.8);
+    background: rgba(245,200,66,0.06);
+    border: 1px solid rgba(245,200,66,0.18);
+    border-radius: 8px;
+    padding: .6rem .9rem;
+    margin-top: .5rem;
+    line-height: 1.5;
+  }
+
+  /* methodology */
+  .method-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .method-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .method-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: rgba(0,212,170,0.08);
+    position: absolute;
+    top: .5rem; right: 1rem;
+    line-height: 1;
+  }
+  .method-icon { font-size: 1.5rem; margin-bottom: .75rem; display: block; }
+  .method-card h5 {
+    font-family: 'Syne', sans-serif;
+    font-size: .9rem;
+    font-weight: 700;
+    margin-bottom: .5rem;
+    color: var(--text);
+  }
+  .method-card p { font-size: .78rem; color: var(--muted); line-height: 1.6; }
+
+  /* recommendations */
+  .reco-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .reco-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    transition: border-color .3s;
+  }
+  .reco-card:hover { border-color: rgba(0,212,170,0.25); }
+
+  .reco-badge {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #080c14;
+    font-family: 'Syne', sans-serif;
+    font-size: .7rem;
+    font-weight: 800;
+    padding: .35rem .65rem;
+    border-radius: 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .reco-card h5 {
+    font-family: 'Syne', sans-serif;
+    font-size: .9rem;
+    font-weight: 700;
+    margin-bottom: .4rem;
+  }
+  .reco-card p { font-size: .8rem; color: var(--muted); line-height: 1.6; }
+
+  /* deliverables */
+  .deliverables-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .deliv-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+    text-align: center;
+    transition: border-color .3s, transform .3s;
+  }
+  .deliv-card:hover { border-color: rgba(0,212,170,0.3); transform: translateY(-3px); }
+  .deliv-icon { font-size: 2rem; margin-bottom: .75rem; display: block; }
+  .deliv-card h5 {
+    font-family: 'Syne', sans-serif;
+    font-size: .95rem;
+    font-weight: 700;
+    margin-bottom: .5rem;
+  }
+  .deliv-card p { font-size: .8rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── EDUCATION ── */
+  #education { padding: 7rem 5vw; background: var(--bg2); }
+  .edu-list { margin-top: 3rem; display: flex; flex-direction: column; gap: 1rem; }
+
+  .edu-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    transition: border-color .3s;
+  }
+  .edu-card:hover { border-color: rgba(0,212,170,0.25); }
+
+  .edu-year {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--accent);
+    min-width: 80px;
+  }
+
+  .edu-divider { width: 1px; height: 40px; background: var(--border); }
+
+  .edu-body h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: .2rem;
+  }
+  .edu-body p { font-size: .84rem; color: var(--muted); }
+  .edu-badge {
+    margin-left: auto;
+    background: rgba(0,212,170,0.1);
+    border: 1px solid rgba(0,212,170,0.2);
+    border-radius: 8px;
+    padding: .4rem .8rem;
+    font-size: .75rem;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    padding: 7rem 5vw;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  #contact::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,170,0.08) 0%, transparent 65%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .contact-inner { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+  .contact-inner .sec-title { margin-bottom: 1rem; }
+  .contact-inner .sec-desc { margin: 0 auto 2.5rem; }
+
+  .contact-chips {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-bottom: 2rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 2rem 5vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: .8rem;
+    color: var(--muted);
+  }
+  .footer-logo { font-family: 'Syne', sans-serif; font-weight: 800; color: var(--accent); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { display: none; }
+    .stats-grid, .metrics-grid, .method-grid { grid-template-columns: repeat(2, 1fr); }
+    .about-grid, .skills-grid, .findings-grid, .charts-area, .reco-grid, .deliverables-grid { grid-template-columns: 1fr; }
+    .about-visual { display: none; }
+    .hero-btns { flex-direction: column; }
+    .edu-badge { display: none; }
+    footer { flex-direction: column; gap: .5rem; text-align: center; }
+  }
+
+  /* tools strip */
+  .tools-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: 1rem;
+  }
+  .tool-pill {
+    background: rgba(0,153,255,0.1);
+    border: 1px solid rgba(0,153,255,0.2);
+    border-radius: 6px;
+    padding: .3rem .7rem;
+    font-size: .72rem;
+    color: var(--accent2);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">DS.</div>
+  <ul class="nav-links">
+    <li><a href="#about">Profil</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#project">Proyek</a></li>
+    <li><a href="#education">Pendidikan</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-orb"></div>
+  <div class="hero-orb2"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">📊 Junior Data Analyst · HSB Program 2026</div>
+    <h1 class="hero-name">Dhika<br><span>Saputra</span></h1>
+    <p class="hero-title">Turning Raw Data into Actionable Insights</p>
+    <p class="hero-desc">Seorang Junior Data Analyst yang bersemangat mengolah data menjadi insight strategis. Berpengalaman dalam full pipeline analisis data dari cleaning, EDA, visualisasi, hingga business reporting.</p>
+    <div class="hero-contacts">
+      <a href="mailto:sdhika129@gmail.com" class="contact-chip"><span class="icon">📧</span>sdhika129@gmail.com</a>
+      <a href="https://www.linkedin.com/in/dhika-saputra-0819ds" target="_blank" class="contact-chip"><span class="icon">🔗</span>LinkedIn</a>
+      <a href="tel:+6285780170854" class="contact-chip"><span class="icon">📱</span>+62 857-8017-0854</a>
+      <span class="contact-chip"><span class="icon">📍</span>Jakarta, Indonesia</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#project" class="btn-primary">Lihat Proyek →</a>
+      <a href="#contact" class="btn-ghost">Hubungi Saya</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card reveal">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Dataset Pelanggan</div>
+        <div class="stat-sub">6 Kota Indonesia</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-num">Rp 2,12M</div>
+        <div class="stat-label">Total Data Penjualan</div>
+        <div class="stat-sub">Dianalisis penuh</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-num">16</div>
+        <div class="stat-label">Variabel Data</div>
+        <div class="stat-sub">Teranalisis menyeluruh</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-num">5</div>
+        <div class="stat-label">Key Findings</div>
+        <div class="stat-sub">+ Rekomendasi strategis</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <!-- Visual -->
+      <div class="about-visual reveal">
+        <div class="about-card-main">
+          <div class="avatar-circle">DS</div>
+          <h3>Dhika Saputra</h3>
+          <p>Junior Data Analyst</p>
+          <div class="tools-strip" style="justify-content:center;margin-top:1rem;">
+            <span class="tool-pill">Excel</span>
+            <span class="tool-pill">Python</span>
+            <span class="tool-pill">Looker Studio</span>
+            <span class="tool-pill">Pandas</span>
+          </div>
+        </div>
+        <div class="floating-badge fb1">📊 EDA Specialist</div>
+        <div class="floating-badge fb2">⭐ IPK 3.70</div>
+        <div class="floating-badge fb3">🏙️ Jakarta</div>
+      </div>
+
+      <!-- Text -->
+      <div class="about-text reveal">
+        <div class="sec-tag">01 Profil Singkat</div>
+        <h2 class="sec-title">Data-Driven,<br>Result-Oriented.</h2>
+        <p class="sec-desc">
+          Saya adalah seorang <strong style="color:var(--text)">Junior Data Analyst</strong> yang bersemangat dalam mengolah data menjadi insight yang actionable. Melalui program Bootcamp Data Analyst, saya telah menyelesaikan proyek analisis nyata menggunakan dataset 500+ pelanggan, mencakup seluruh pipeline dari data cleaning, exploratory analysis, visualisasi, hingga penyusunan laporan dan rekomendasi strategis.
+        </p>
+        <p class="sec-desc" style="margin-bottom:0">
+          Latar belakang S1 Sistem Informasi dengan IPK 3.70 memberikan fondasi teknis yang kuat, dipadukan dengan kemampuan storytelling dengan data dan komunikasi yang efektif.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-tag">02 Skills & Tools</div>
+      <h2 class="sec-title">Keahlian &amp;<br>Teknologi</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <span class="skill-icon">🔍</span>
+        <h4>Analytics</h4>
+        <div class="skill-tags">
+          <span class="tag">EDA</span>
+          <span class="tag">Segmentasi</span>
+          <span class="tag">Customer Profiling</span>
+          <span class="tag">Statistical Summary</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <span class="skill-icon">📊</span>
+        <h4>Visualization</h4>
+        <div class="skill-tags">
+          <span class="tag">Looker Studio</span>
+          <span class="tag">Dashboard Interaktif</span>
+          <span class="tag">HTML/CSS Charts</span>
+          <span class="tag">Matplotlib</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <span class="skill-icon">🛠️</span>
+        <h4>Data Tools</h4>
+        <div class="skill-tags">
+          <span class="tag">Microsoft Excel</span>
+          <span class="tag">Google Sheets</span>
+          <span class="tag">Python</span>
+          <span class="tag">Pandas</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <span class="skill-icon">📝</span>
+        <h4>Reporting</h4>
+        <div class="skill-tags">
+          <span class="tag">Business Report Writing</span>
+          <span class="tag">Insight Extraction</span>
+          <span class="tag">Strategic Recommendation</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <span class="skill-icon">💡</span>
+        <h4>Soft Skills</h4>
+        <div class="skill-tags">
+          <span class="tag">Critical Thinking</span>
+          <span class="tag">Storytelling with Data</span>
+          <span class="tag">Attention to Detail</span>
+          <span class="tag">Komunikasi</span>
+        </div>
+      </div>
+      <div class="skill-card reveal" style="background:linear-gradient(135deg,rgba(0,212,170,0.06),rgba(0,153,255,0.04));border-color:rgba(0,212,170,0.15);">
+        <span class="skill-icon">🚀</span>
+        <h4>Sedang Dipelajari</h4>
+        <div class="skill-tags">
+          <span class="tag">SQL</span>
+          <span class="tag">Tableau</span>
+          <span class="tag">Power BI</span>
+          <span class="tag">Statistics Lanjutan</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT -->
+<section id="project">
+  <div class="container">
+    <div class="project-header reveal">
+      <div class="sec-tag">03 Proyek Unggulan</div>
+      <h2 class="sec-title">SuryaHub — Customer<br>Behavior &amp; Performance Insights</h2>
+      <p class="sec-desc">HSB Data Analyst Program · Final Mission · April 2026</p>
+      <div class="project-note">
+        ⚠️ <span><strong>Catatan:</strong> Proyek ini merupakan tugas akhir program pelatihan (bukan proyek komersial nyata). Dataset SuryaHub digunakan sebagai studi kasus edukatif dalam Bootcamp Data Analyst. Seluruh analisis dihasilkan secara mandiri sebagai demonstrasi kemampuan analitis.</span>
+      </div>
+    </div>
+
+    <!-- Metrics -->
+    <div class="metrics-grid reveal">
+      <div class="metric-card">
+        <div class="metric-num">500</div>
+        <div class="metric-label">Total Pelanggan</div>
+        <div class="metric-sub">6 kota Indonesia</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">Rp 2,12M</div>
+        <div class="metric-label">Total Penjualan</div>
+        <div class="metric-sub">Keseluruhan periode</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">Rp 4,24jt</div>
+        <div class="metric-label">Avg Transaksi</div>
+        <div class="metric-sub">Per pelanggan</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">16</div>
+        <div class="metric-label">Variabel Data</div>
+        <div class="metric-sub">Kolom teranalisis</div>
+      </div>
+    </div>
+
+    <!-- Key Findings -->
+    <p class="findings-title reveal">Key Findings &amp; Analisis</p>
+    <div class="findings-grid reveal">
+      <div class="finding-card">
+        <div class="finding-letter">A</div>
+        <div class="finding-body">
+          <h5>Segmen 35–44 Tahun Dominasi Revenue</h5>
+          <p>Kelompok usia 35–44 tahun menyumbang Rp 737jt (34,8%) dari total penjualan. Pelanggan Female berkontribusi 54,8% — basis pelanggan perempuan lebih produktif secara revenue.</p>
+          <div class="finding-reco">→ Fokuskan kampanye utama pada segmen wanita usia 35–44 tahun.</div>
+        </div>
+      </div>
+      <div class="finding-card">
+        <div class="finding-letter">B</div>
+        <div class="finding-body">
+          <h5>Makassar Unggul, Papua Underperform</h5>
+          <p>Makassar (#1 Rp 421jt) unggul signifikan atas Papua (#6 Rp 313jt) meski jumlah pelanggan hampir setara (~82 orang). Perbedaan pada nilai transaksi, bukan volume.</p>
+          <div class="finding-reco">→ Investigasi hambatan pembelian di Papua, lakukan targeted campaign.</div>
+        </div>
+      </div>
+      <div class="finding-card">
+        <div class="finding-letter">C</div>
+        <div class="finding-body">
+          <h5>Loyalty Program Belum Optimal — Gap 3,5%</h5>
+          <p>Non-Member memiliki avg transaksi lebih tinggi (Rp 4,4jt) vs Member (Rp 4,1jt). Bahkan 6 dari 10 top pelanggan bukan anggota loyalty program.</p>
+          <div class="finding-reco">→ Redesain benefit loyalty: tier eksklusif, early access, poin reward.</div>
+        </div>
+      </div>
+      <div class="finding-card">
+        <div class="finding-letter">D</div>
+        <div class="finding-body">
+          <h5>Social Media Influence Berkorelasi Positif</h5>
+          <p>Pelanggan dengan Social Media Influence High menghasilkan avg Rp 4,31jt vs None Rp 4,20jt. Channel Mixed digunakan 34,6% pelanggan dengan transaksi tertinggi.</p>
+          <div class="finding-reco">→ Investasi di micro-influencer dan perkuat strategi omnichannel.</div>
+        </div>
+      </div>
+      <div class="finding-card" style="grid-column:span 2">
+        <div class="finding-letter">E</div>
+        <div class="finding-body">
+          <h5>119 High Value Customer — 23,8% dari Total Base</h5>
+          <p>High Value Customer (Purchase ≥ Rp 6jt) membukukan avg transaksi Rp 6,9jt. Top 10 pelanggan mencatat avg Rp 7,63jt — 80% di atas rata-rata keseluruhan.</p>
+          <div class="finding-reco">→ Segera luncurkan program VIP Onboarding eksklusif untuk 6 top pelanggan non-member.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <p class="findings-title reveal">Visualisasi Data</p>
+    <div class="charts-area reveal">
+      <!-- City Revenue -->
+      <div class="chart-card">
+        <div class="chart-title">Performa Revenue per Kota</div>
+        <div class="chart-sub">Total penjualan (Rp juta) · 6 kota Indonesia</div>
+        <div class="bar-row"><span class="bar-rank">#1</span><span class="bar-label">Makassar</span><div class="bar-track"><div class="bar-fill city" data-w="100%">Rp 421jt</div></div></div>
+        <div class="bar-row"><span class="bar-rank">#2</span><span class="bar-label">Jakarta</span><div class="bar-track"><div class="bar-fill city" data-w="88.8%">Rp 374jt</div></div></div>
+        <div class="bar-row"><span class="bar-rank">#3</span><span class="bar-label">Bandung</span><div class="bar-track"><div class="bar-fill city" data-w="82.2%">Rp 346jt</div></div></div>
+        <div class="bar-row"><span class="bar-rank">#4</span><span class="bar-label">Medan</span><div class="bar-track"><div class="bar-fill city" data-w="80.3%">Rp 338jt</div></div></div>
+        <div class="bar-row"><span class="bar-rank">#5</span><span class="bar-label">Surabaya</span><div class="bar-track"><div class="bar-fill city" data-w="77.4%">Rp 326jt</div></div></div>
+        <div class="bar-row"><span class="bar-rank">#6</span><span class="bar-label">Papua</span><div class="bar-track"><div class="bar-fill city" data-w="74.3%">Rp 313jt</div></div></div>
+      </div>
+
+      <!-- Age Revenue -->
+      <div class="chart-card">
+        <div class="chart-title">Kontribusi Revenue per Kelompok Usia</div>
+        <div class="chart-sub">Total penjualan per segmen usia (Rp juta)</div>
+        <div class="bar-row"><span class="bar-rank"></span><span class="bar-label">35–44 thn</span><div class="bar-track"><div class="bar-fill age" data-w="100%">Rp 737jt</div></div></div>
+        <div class="bar-row"><span class="bar-rank"></span><span class="bar-label">25–34 thn</span><div class="bar-track"><div class="bar-fill age" data-w="82%">Rp 604jt</div></div></div>
+        <div class="bar-row"><span class="bar-rank"></span><span class="bar-label">&lt; 25 thn</span><div class="bar-track"><div class="bar-fill age" data-w="64.3%">Rp 474jt</div></div></div>
+        <div class="bar-row"><span class="bar-rank"></span><span class="bar-label">45–59 thn</span><div class="bar-track"><div class="bar-fill age" data-w="41.1%">Rp 303jt</div></div></div>
+
+        <!-- Purchase Intent Donut -->
+        <div class="chart-title" style="margin-top:1.75rem;font-size:.85rem;">Distribusi Purchase Intent</div>
+        <div class="chart-sub">Hampir merata di 4 kategori</div>
+        <div class="donut-wrapper">
+          <canvas id="donutChart" class="donut-canvas" width="100" height="100"></canvas>
+          <div class="donut-legend">
+            <div class="legend-row"><span class="legend-dot" style="background:#00d4aa"></span>Need-based — <strong>26%</strong></div>
+            <div class="legend-row"><span class="legend-dot" style="background:#0099ff"></span>Wants-based — <strong>25.2%</strong></div>
+            <div class="legend-row"><span class="legend-dot" style="background:#7c5cf4"></span>Planned — <strong>24.6%</strong></div>
+            <div class="legend-row"><span class="legend-dot" style="background:#f5c842"></span>Impulsive — <strong>24.2%</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loyalty -->
+      <div class="chart-card" style="grid-column:span 2">
+        <div class="chart-title">Perbandingan Member vs Non-Member Loyalty Program</div>
+        <div class="chart-sub">Avg transaksi (Rp juta) · gap hanya 3,5% — jauh di bawah benchmark industri 10-15%</div>
+        <div class="loyalty-compare">
+          <div class="lc-row">
+            <span class="lc-label">Non-Member</span>
+            <div class="lc-track"><div class="lc-fill nm" data-w="88%">Rp 4,4jt</div></div>
+          </div>
+          <div class="lc-row">
+            <span class="lc-label">Member</span>
+            <div class="lc-track"><div class="lc-fill m" data-w="82%">Rp 4,1jt</div></div>
+          </div>
+          <div class="lc-gap-note">⚠️ <strong>Gap: 3,5%</strong> — Di bawah benchmark industri 10–15%. Loyalty program perlu diperkuat. Non-Member bahkan lebih produktif dari Member.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Methodology -->
+    <p class="findings-title reveal">Metodologi &amp; Proses Kerja</p>
+    <div class="method-grid reveal">
+      <div class="method-card">
+        <div class="method-num">1</div>
+        <span class="method-icon">🧹</span>
+        <h5>Data Cleaning</h5>
+        <p>Missing value handling, normalisasi kategori, validasi 16 variabel dari 500 baris data.</p>
+      </div>
+      <div class="method-card">
+        <div class="method-num">2</div>
+        <span class="method-icon">🔬</span>
+        <h5>EDA</h5>
+        <p>Segmentasi demografis, analisis geografis, profiling pelanggan HVC, distribusi purchase intent.</p>
+      </div>
+      <div class="method-card">
+        <div class="method-num">3</div>
+        <span class="method-icon">📈</span>
+        <h5>Visualisasi</h5>
+        <p>Dashboard interaktif di Looker Studio &amp; HTML. Chart performa per dimensi: usia, kota, channel, intent.</p>
+      </div>
+      <div class="method-card">
+        <div class="method-num">4</div>
+        <span class="method-icon">📋</span>
+        <h5>Reporting</h5>
+        <p>Laporan analitik lengkap dengan 5 temuan kritis, rekomendasi strategis, dan timeline implementasi.</p>
+      </div>
+    </div>
+
+    <!-- Recommendations -->
+    <p class="findings-title reveal">Rekomendasi Strategis</p>
+    <div class="reco-grid reveal">
+      <div class="reco-card">
+        <div class="reco-badge">P1</div>
+        <div>
+          <h5>VIP Onboarding 6 Top Non-Member</h5>
+          <p>Identifikasi dan kontak langsung 6 pelanggan bernilai tertinggi yang belum terdaftar. Tawarkan cashback, dedicated CS, dan early access produk.</p>
+        </div>
+      </div>
+      <div class="reco-card">
+        <div class="reco-badge">P2</div>
+        <div>
+          <h5>Redesain Loyalty Program</h5>
+          <p>Tambahkan tier premium: poin reward, birthday discount, pre-launch access. Target: gap transaksi member vs non-member ≥ 10%.</p>
+        </div>
+      </div>
+      <div class="reco-card">
+        <div class="reco-badge">P3</div>
+        <div>
+          <h5>Ekspansi &amp; Optimasi Papua</h5>
+          <p>Riset hambatan pembelian di Papua. Pertimbangkan promo pengiriman gratis atau harga khusus untuk menaikkan avg transaksi.</p>
+        </div>
+      </div>
+      <div class="reco-card">
+        <div class="reco-badge">P4</div>
+        <div>
+          <h5>Influencer Marketing Terukur</h5>
+          <p>Alokasikan budget untuk micro-influencer yang menyasar segmen wanita 35–44 tahun di Makassar &amp; Surabaya.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deliverables -->
+    <p class="findings-title reveal">Deliverables Proyek</p>
+    <div class="deliverables-grid reveal">
+      <div class="deliv-card">
+        <span class="deliv-icon">📊</span>
+        <h5>Dashboard Interaktif</h5>
+        <p>Dashboard HTML &amp; Looker Studio dengan filter kota, gender, channel, dan age group secara real-time.</p>
+      </div>
+      <div class="deliv-card">
+        <span class="deliv-icon">📄</span>
+        <h5>Analyst Report</h5>
+        <p>Laporan 6 halaman: executive summary, key findings, rekomendasi strategis, dan timeline implementasi.</p>
+      </div>
+      <div class="deliv-card">
+        <span class="deliv-icon">📋</span>
+        <h5>Insight &amp; Strategy Sheet</h5>
+        <p>Spreadsheet insight per dimensi bisnis: demografi, geografi, loyalty, channel, intent, dan HVC profiling.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-tag">04 Pendidikan &amp; Sertifikasi</div>
+      <h2 class="sec-title">Latar Belakang<br>Akademis</h2>
+    </div>
+    <div class="edu-list reveal">
+      <div class="edu-card">
+        <div class="edu-year">2026</div>
+        <div class="edu-divider"></div>
+        <div class="edu-body">
+          <h4>Bootcamp Data Analyst Program</h4>
+          <p>Harisenin.com (HSB) · Final Mission: SuryaHub Customer Behavior Analysis</p>
+        </div>
+        <div class="edu-badge">🎓 Bootcamp</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2025</div>
+        <div class="edu-divider"></div>
+        <div class="edu-body">
+          <h4>Mini Course Digital Marketing</h4>
+          <p>RevoU</p>
+        </div>
+        <div class="edu-badge">📜 Sertifikasi</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2021–2025</div>
+        <div class="edu-divider"></div>
+        <div class="edu-body">
+          <h4>S1 Sistem Informasi — Universitas Bina Sarana Informatika</h4>
+          <p>IPK: <strong style="color:var(--accent)">3.70</strong> / 4.00 · Cumma Laude</p>
+        </div>
+        <div class="edu-badge">🏛️ Universitas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="sec-tag" style="text-align:center">Tertarik Berkolaborasi?</div>
+    <h2 class="sec-title reveal">Mari Bekerja<br>Sama</h2>
+    <p class="sec-desc reveal">Saya siap berkontribusi sebagai Data Analyst dan terus berkembang bersama tim Anda. Jangan ragu untuk menghubungi saya!</p>
+    <div class="contact-chips reveal">
+      <a href="mailto:sdhika129@gmail.com" class="contact-chip" style="font-size:.9rem;padding:.65rem 1.25rem;"><span class="icon">📧</span>sdhika129@gmail.com</a>
+      <a href="tel:+6285780170854" class="contact-chip" style="font-size:.9rem;padding:.65rem 1.25rem;"><span class="icon">📱</span>+62 857-8017-0854</a>
+      <a href="https://www.linkedin.com/in/dhika-saputra-0819ds" target="_blank" class="contact-chip" style="font-size:.9rem;padding:.65rem 1.25rem;"><span class="icon">🔗</span>LinkedIn Profile</a>
+    </div>
+    <div class="reveal">
+      <a href="mailto:sdhika129@gmail.com" class="btn-primary" style="display:inline-block">Kirim Email Sekarang →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">DS.</div>
+  <span>© 2026 Dhika Saputra · Junior Data Analyst · Jakarta, Indonesia</span>
+  <span>Built with ❤️</span>
+</footer>
+
+<script>
+  // ── Scroll Reveal ──
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // ── Animated Bars ──
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.bar-fill, .lc-fill').forEach(bar => {
+          bar.style.width = bar.dataset.w;
+        });
+        barObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.chart-card, .loyalty-compare').forEach(el => barObserver.observe(el));
+
+  // ── Donut Chart ──
+  function drawDonut() {
+    const canvas = document.getElementById('donutChart');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const cx = 50, cy = 50, r = 38, lineW = 14;
+    const data = [
+      { v: 26,   color: '#00d4aa' },
+      { v: 25.2, color: '#0099ff' },
+      { v: 24.6, color: '#7c5cf4' },
+      { v: 24.2, color: '#f5c842' },
+    ];
+    let start = -Math.PI / 2;
+    const gap = 0.04;
+    data.forEach(d => {
+      const angle = (d.v / 100) * 2 * Math.PI;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, start + gap/2, start + angle - gap/2);
+      ctx.strokeStyle = d.color;
+      ctx.lineWidth = lineW;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+      start += angle;
+    });
+
+    // Center text
+    ctx.fillStyle = '#e8edf5';
+    ctx.font = 'bold 14px Syne, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('Intent', cx, cy - 7);
+    ctx.fillStyle = '#6b7a94';
+    ctx.font = '10px DM Sans, sans-serif';
+    ctx.fillText('4 Segmen', cx, cy + 8);
+  }
+
+  // Draw after fonts load
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(drawDonut);
+  } else {
+    setTimeout(drawDonut, 500);
+  }
+</script>
+</body>
+</html>
